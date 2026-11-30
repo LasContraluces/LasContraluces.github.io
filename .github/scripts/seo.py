@@ -266,6 +266,13 @@ for p in sorted(glob.glob("*.html") + glob.glob("reviews/*.html")):
     if "goatcounter" not in t and "</body>" in t:
         write(p, t.replace("</body>", GC + "\n</body>", 1))
 
+# ---- analítica web de Cloudflare ----
+CF = """<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b8e09adaf7b54c74bfd25d3868bde038"}'></script><!-- End Cloudflare Web Analytics -->"""
+for p in sorted(glob.glob("*.html") + glob.glob("reviews/*.html")):
+    t = open(p, encoding="utf-8").read()
+    if "cloudflareinsights" not in t and "</body>" in t:
+        write(p, t.replace("</body>", CF + "\n</body>", 1))
+
 # ---- sitemap.xml ----
 urls = []
 for p, url in pages.items():
