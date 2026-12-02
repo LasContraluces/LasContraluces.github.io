@@ -34,7 +34,7 @@ def reviews():
     out = []
     for m in re.finditer(r'<li class="cat-(\w+)">(.*?)</li>', idx, re.S):
         cat, body = m.groups()
-        href = re.search(r'href="(reviews/[^"]+)"', body)
+        href = re.search(r'href="((?:reviews|articulos)/[^"]+)"', body)
         tt = re.search(r'<span class="title">(.*?)</span>\s*<span class="tagline">', body, re.S)
         if not (href and tt):
             continue

@@ -984,7 +984,7 @@
   // 2) Visitas en vivo desde GoatCounter, con tiempo límite por petición (en móvil una petición colgada bloqueaba todo)
   var seen = {}, reviews = [];
   document.querySelectorAll("ul.review-list li, ul.featured li").forEach(function (li) {
-    var a = li.querySelector('a[href^="reviews/"]');
+    var a = li.querySelector('a[href^="reviews/"], a[href^="articulos/"]');
     if (!a) return;
     var href = a.getAttribute("href");
     if (seen[href]) return;
