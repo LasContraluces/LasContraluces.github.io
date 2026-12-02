@@ -116,9 +116,12 @@ def add_score(m, nota=None):
 
 def add_nav(t):
     t = re.sub(r'(<a href="[^"]*top\.html"[^>]*>)Top 10</a>', r'\1Top 10 reseñas</a>', t)
-    if re.search(r'<a href="[^"]*top\.html"[^>]*>Top 10 reseñas</a>', t):
-        return t
-    return NAV_RE.sub(lambda m: m.group(1) + '\n    <a href="%stop.html" class="">Top 10 reseñas</a>' % m.group(2), t, count=1)
+    if not re.search(r'<a href="[^"]*top\.html"[^>]*>Top 10 reseñas</a>', t):
+        t = NAV_RE.sub(lambda m: m.group(1) + '\n    <a href="%stop.html" class="">Top 10 reseñas</a>' % m.group(2), t, count=1)
+    if "articulos.html" not in t:
+        t = re.sub(r'(<a href="((?:\.\./|/)?)top\.html"[^>]*>Top 10 reseñas</a>)',
+                   lambda m: m.group(1) + '\n    <a href="%sarticulos.html" class="">Artículos</a>' % m.group(2), t, count=1)
+    return t
 
 
 for f in glob.glob("*.html") + glob.glob("reviews/*.html"):
@@ -252,7 +255,7 @@ if top_items and os.path.exists("libros.html"):
 # ---- resto de páginas ----
 pages = {"index.html": BASE, "cine.html": BASE + "cine.html", "series.html": BASE + "series.html",
          "libros.html": BASE + "libros.html", "juegos.html": BASE + "juegos.html", "podcasts.html": BASE + "podcasts.html",
-         "top.html": BASE + "top.html"}
+         "top.html": BASE + "top.html", "articulos.html": BASE + "articulos.html"}
 for p, url in pages.items():
     if os.path.exists(p):
         write(p, add_head_links(open(p, encoding="utf-8").read(), url))
@@ -280,6 +283,8 @@ for p, url in pages.items():
         urls.append((url, last_date(p)))
 for it in items:
     urls.append((BASE + it["href"], last_date(it["href"])))
+for p in sorted(glob.glob("articulos/*.html")):  # artículos de colaboradores (no son reseñas)
+    urls.append((BASE + p, last_date(p)))
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
 for u, d in urls:
     sm.append("  <url><loc>%s</loc><lastmod>%s</lastmod></url>" % (html.escape(u), d.date().isoformat()))
