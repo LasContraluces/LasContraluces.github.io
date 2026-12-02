@@ -81,14 +81,108 @@
 <p>Si este post interesa, puedo hacer uno de las películas más interesantes vistas en el festival y por qué deberías ir a verlas cuando se estrenen en cines.</p>
 <p>Quiero cerrar, no sin antes agradecer a Pablo Díez, uno de los coordinadores del Teatro Jovellanos, su trabajo durante toda la semana, las facilidades que me dio para poder acudir a la mayoría de sesiones y su buen hacer durante todo el festival.</p>
   </div>
+
+  <div class="reactions">
+    <button type="button" class="react-btn" data-type="like" aria-label="Me gusta">
+      <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M2 20h3V9H2v11zm19-11h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 2 7.59 8.59C7.22 8.95 7 9.45 7 10v9c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2c0-1.1-.9-2-2-2z"/></svg>
+      <span>Me gusta</span>
+      <span class="react-count" data-count="like">0</span>
+    </button>
+    <button type="button" class="react-btn" data-type="dislike" aria-label="No me gusta">
+      <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M22 4h-3v11h3V4zM3 15h6.31l-.95 4.57-.03.32c0 .41.17.79.44 1.06L9.83 22l6.58-6.59c.37-.36.59-.86.59-1.41V5c0-1.1-.9-2-2-2H6c-.83 0-1.54.5-1.84 1.22L1.14 10.27C1.05 10.5 1 10.74 1 11v2c0 1.1.9 2 2 2z"/></svg>
+      <span>No me gusta</span>
+      <span class="react-count" data-count="dislike">0</span>
+    </button>
+  </div>
 </article>
+<!-- related:start -->
+<section class="related">
+  <h2 class="sec-title">Últimas reseñas</h2>
+  <ul class="review-list">
+<li class="cat-juegos"><a class="row" href="../reviews/imperial.html"><img class="row-thumb" src="../images/imperial-1.jpg" alt=""><span class="left"><span class="title"><span class="cat-tag">Juegos</span>Imperial <span class="year">(2006)</span></span><span class="tagline">Especuladores en guerra europea</span></span><span class="score"><span class="nota" aria-hidden="true">8<small>/10</small></span><span class="stars" style="background-image:linear-gradient(90deg,var(--star-color) 80%,transparent 80%)" role="img" aria-label="8 de 10">★★★★★</span></span></a></li>
+<li class="cat-juegos"><a class="row" href="../reviews/automobile.html"><img class="row-thumb" src="../images/automobile-1.jpg" alt=""><span class="left"><span class="title"><span class="cat-tag">Juegos</span>Automobile <span class="year">(2009)</span></span><span class="tagline">Feo en sus dos ediciones y buenísimo en las dos</span></span><span class="score"><span class="nota" aria-hidden="true">9,2<small>/10</small></span><span class="stars" style="background-image:linear-gradient(90deg,var(--star-color) 92%,transparent 92%)" role="img" aria-label="9,2 de 10">★★★★★</span></span></a></li>
+<li class="cat-cine"><a class="row" href="../reviews/los-juegos-del-hambre-en-llamas.html"><img class="row-thumb" src="../images/los-juegos-del-hambre-en-llamas-1.jpg" alt=""><span class="left"><span class="title"><span class="cat-tag">Cine</span>Los juegos del hambre: En llamas <span class="year">(2013)</span></span><span class="tagline">Una nueva vuelta a la arena con más cosas en juego</span></span><span class="score"><span class="nota" aria-hidden="true">6,2<small>/10</small></span><span class="stars" style="background-image:linear-gradient(90deg,var(--star-color) 62%,transparent 62%)" role="img" aria-label="6,2 de 10">★★★★★</span></span></a></li>
+  </ul>
+  <p class="related-more"><a href="../index.html">Ver todas →</a> <a href="../top.html">Top 10 reseñas →</a> <a href="../index.html#mv-widget">Más vistas →</a></p>
+</section>
+<!-- related:end -->
   </main>
 
   <footer class="site">
     Las Contraluces · un archivo de Remy Lebeau
+    <div class="visit-counter">
+      <img src="https://hits.sh/lascontraluces.com.svg?style=flat-square&label=visitas&color=d9a441&labelColor=121110" alt="Contador de visitas">
+    </div>
   </footer>
 </div>
 
+<script>
+(function(){
+  var API = 'https://countapi.mileshilliard.com/api/v1/';
+  var pathKey = location.pathname.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  var apiKeys = { like: 'lc-' + pathKey + '-like', dislike: 'lc-' + pathKey + '-dislike' };
+  var counts = { like: 0, dislike: 0 };
+  var storageKey = 'contraluces-reaction:' + location.pathname;
+  var stored = null;
+  try { stored = localStorage.getItem(storageKey); } catch(e) {}
+
+  var wrap = document.querySelector('.reactions');
+  if (!wrap) return;
+  var buttons = wrap.querySelectorAll('.react-btn');
+
+  function render(){
+    buttons.forEach(function(b){
+      var type = b.dataset.type;
+      var countEl = b.querySelector('.react-count');
+      if (countEl) countEl.textContent = counts[type];
+      b.classList.toggle('is-active', type === stored);
+    });
+  }
+  render();
+
+  function fetchCount(type){
+    fetch(API + 'get/' + apiKeys[type])
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(data){
+        if (data && typeof data.value === 'number') { counts[type] = data.value; render(); }
+      })
+      .catch(function(){});
+  }
+  fetchCount('like');
+  fetchCount('dislike');
+
+  function hit(type){
+    fetch(API + 'hit/' + apiKeys[type])
+      .then(function(r){ return r.json(); })
+      .then(function(data){ counts[type] = data.value; render(); })
+      .catch(function(){});
+  }
+  function undo(type){
+    var newVal = Math.max(0, counts[type] - 1);
+    counts[type] = newVal;
+    render();
+    fetch(API + 'set/' + apiKeys[type] + '?value=' + newVal).catch(function(){});
+  }
+
+  buttons.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var type = btn.dataset.type;
+      var other = type === 'like' ? 'dislike' : 'like';
+      if (stored === type) {
+        stored = null;
+        try { localStorage.removeItem(storageKey); } catch(e) {}
+        undo(type);
+      } else {
+        if (stored === other) undo(other);
+        stored = type;
+        try { localStorage.setItem(storageKey, stored); } catch(e) {}
+        hit(type);
+      }
+      render();
+    });
+  });
+})();
+</script>
 <script src="../search.js"></script>
 <script data-goatcounter="https://lascontraluces.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b8e09adaf7b54c74bfd25d3868bde038"}'></script><!-- End Cloudflare Web Analytics -->
