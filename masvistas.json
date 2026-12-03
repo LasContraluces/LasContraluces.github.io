@@ -9,6 +9,13 @@
   },
   {
    "cat": "cine",
+   "href": "articulos/memorias-de-un-festival.html",
+   "name": "Memorias de un festival",
+   "year": "",
+   "count": 30
+  },
+  {
+   "cat": "cine",
    "href": "reviews/el-final-de-oak-street.html",
    "name": "El final de Oak Street",
    "year": "(2026)",
@@ -26,13 +33,6 @@
    "href": "reviews/un-hombre-lobo-americano-en-londres.html",
    "name": "Un hombre lobo americano en Londres",
    "year": "(1981)",
-   "count": 9
-  },
-  {
-   "cat": "series",
-   "href": "reviews/the-gentlemen-t2.html",
-   "name": "The Gentlemen — T2",
-   "year": "(2026)",
    "count": 9
   }
  ],
@@ -126,8 +126,9 @@
   "reviews/lancaster.html": 6,
   "reviews/automobile.html": 3,
   "reviews/los-juegos-del-hambre-en-llamas.html": 1,
-  "reviews/los-juegos-del-hambre.html": 0,
+  "reviews/los-juegos-del-hambre.html": 2,
   "reviews/motor-city.html": 3,
-  "reviews/imperial.html": 2
+  "reviews/imperial.html": 2,
+  "articulos/memorias-de-un-festival.html": 30
  }
 }
