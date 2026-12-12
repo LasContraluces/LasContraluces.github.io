@@ -12,7 +12,7 @@
    "href": "articulos/memorias-de-un-festival.html",
    "name": "Memorias de un festival",
    "year": "",
-   "count": 65
+   "count": 68
   },
   {
    "cat": "cine",
@@ -125,10 +125,10 @@
   "reviews/aniquilacion.html": 4,
   "reviews/lancaster.html": 6,
   "reviews/automobile.html": 3,
-  "reviews/los-juegos-del-hambre-en-llamas.html": 1,
+  "reviews/los-juegos-del-hambre-en-llamas.html": 2,
   "reviews/los-juegos-del-hambre.html": 2,
   "reviews/motor-city.html": 3,
-  "reviews/imperial.html": 2,
-  "articulos/memorias-de-un-festival.html": 65
+  "reviews/imperial.html": 3,
+  "articulos/memorias-de-un-festival.html": 68
  }
 }
