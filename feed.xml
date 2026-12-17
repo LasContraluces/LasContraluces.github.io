@@ -7,6 +7,13 @@
   <language>es</language>
   <atom:link href="https://lascontraluces.com/feed.xml" rel="self" type="application/rss+xml"/>
   <item>
+    <title>En nombre de otro (2026)</title>
+    <link>https://lascontraluces.com/reviews/en-nombre-de-otro.html</link>
+    <guid isPermaLink="true">https://lascontraluces.com/reviews/en-nombre-de-otro.html</guid>
+    <category>Cine</category>
+    <description>Un thriller que siempre guarda otra carta</description>
+  </item>
+  <item>
     <title>Imperial (2006)</title>
     <link>https://lascontraluces.com/reviews/imperial.html</link>
     <guid isPermaLink="true">https://lascontraluces.com/reviews/imperial.html</guid>
@@ -208,13 +215,6 @@
     <guid isPermaLink="true">https://lascontraluces.com/reviews/el-final-de-oak-street.html</guid>
     <category>Cine</category>
     <description>Los dinosaurios salvan lo que la familia no consigue</description>
-  </item>
-  <item>
-    <title>La muerte de Robin Hood (2026)</title>
-    <link>https://lascontraluces.com/reviews/la-muerte-de-robin-hood.html</link>
-    <guid isPermaLink="true">https://lascontraluces.com/reviews/la-muerte-de-robin-hood.html</guid>
-    <category>Cine</category>
-    <description>El mito se rompe, pero la película pierde fuerza</description>
   </item>
 </channel>
 </rss>
