@@ -7,6 +7,13 @@
   <language>es</language>
   <atom:link href="https://lascontraluces.com/feed.xml" rel="self" type="application/rss+xml"/>
   <item>
+    <title>I Play Rocky (2026)</title>
+    <link>https://lascontraluces.com/reviews/i-play-rocky.html</link>
+    <guid isPermaLink="true">https://lascontraluces.com/reviews/i-play-rocky.html</guid>
+    <category>Cine</category>
+    <description>La historia de cómo Stallone tuvo que pelear por ser Rocky</description>
+  </item>
+  <item>
     <title>En nombre de otro (2026)</title>
     <link>https://lascontraluces.com/reviews/en-nombre-de-otro.html</link>
     <guid isPermaLink="true">https://lascontraluces.com/reviews/en-nombre-de-otro.html</guid>
@@ -208,13 +215,6 @@
     <guid isPermaLink="true">https://lascontraluces.com/reviews/normal.html</guid>
     <category>Cine</category>
     <description>Violencia absurda para pasar un buen rato</description>
-  </item>
-  <item>
-    <title>El final de Oak Street (2026)</title>
-    <link>https://lascontraluces.com/reviews/el-final-de-oak-street.html</link>
-    <guid isPermaLink="true">https://lascontraluces.com/reviews/el-final-de-oak-street.html</guid>
-    <category>Cine</category>
-    <description>Los dinosaurios salvan lo que la familia no consigue</description>
   </item>
 </channel>
 </rss>
